@@ -30,14 +30,14 @@ mmdebstrap --arch=arm64 --variant=important --mode=root \
     "deb $mirror resolute-updates main restricted universe" \
     "deb $mirror resolute-security main restricted universe"
 
-# Mesa from resolute-proposed, and nothing else from there: Mesa 26.2 is the
-# first whose Venus driver (GPU Vulkan in a virtio-gpu VM) can draw to a
-# window, and resolute has 26.0. Every package built from Mesa's source
-# comes from -proposed, so their versions match; the rest stays at 100,
-# below the release.
+# Mesa from resolute-proposed, with the libdrm it needs, and nothing else from
+# there: Mesa 26.2 is the first whose Venus driver (GPU Vulkan in a
+# virtio-gpu VM) can draw to a window, and resolute has 26.0. Every package
+# built from Mesa's and libdrm's sources comes from -proposed, so their
+# versions match; the rest stays at 100, below the release.
 echo "deb $mirror resolute-proposed main restricted universe" \
     > "$root/etc/apt/sources.list.d/resolute-proposed.list"
-printf 'Package: *\nPin: release a=resolute-proposed\nPin-Priority: 100\n\nPackage: src:mesa\nPin: release a=resolute-proposed\nPin-Priority: 990\n' \
+printf 'Package: *\nPin: release a=resolute-proposed\nPin-Priority: 100\n\nPackage: src:mesa src:libdrm\nPin: release a=resolute-proposed\nPin-Priority: 990\n' \
     > "$root/etc/apt/preferences.d/mesa-proposed"
 
 # The minimal desktop's dependencies, and of what it recommends, the parts
