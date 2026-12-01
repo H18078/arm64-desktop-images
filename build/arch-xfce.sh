@@ -18,9 +18,14 @@ in_root "$root" pacman -S --noconfirm --needed \
 in_root "$root" systemctl enable lightdm
 in_root "$root" systemctl set-default graphical.target
 # Arch's LightDM logs in automatically only users in an "autologin" group,
-# which the owner, made by cloud-init on the first boot, isn't: the owner is
-# the one user it's set up for (vendor-data/arch-xfce.yaml), so it's dropped.
-sed -i '/pam_succeed_if.so user ingroup autologin/d' "$root/etc/pam.d/lightdm-autologin"
+# which the owner, made by cloud-init on the first boot, isn't: that line
+# skips the password check, so it's kept for any normal user instead, and
+# LightDM only logs in the one user it's set up for (vendor-data/arch-xfce.yaml).
+# Deleting the line left the password check in, and autologin always failed.
+sed -i 's/pam_succeed_if.so user ingroup autologin/pam_succeed_if.so uid >= 1000 quiet/' \
+    "$root/etc/pam.d/lightdm-autologin"
+grep -q 'pam_succeed_if.so uid >= 1000 quiet' "$root/etc/pam.d/lightdm-autologin" \
+    || { echo "arch-xfce: lightdm-autologin has no autologin line to change" >&2; exit 1; }
 x11_follows_display "$root"
 arch_finish "$root"
 common_rootfs "$root"
