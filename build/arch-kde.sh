@@ -14,7 +14,7 @@ mkdir -p "$root"
 arch_base "$root" "$work"
 in_root "$root" pacman -S --noconfirm --needed \
     plasma-desktop sddm sddm-kcm plasma-nm kscreen breeze breeze-gtk kde-gtk-config \
-    konsole dolphin firefox noto-fonts mesa-utils
+    konsole dolphin firefox noto-fonts mesa-utils vulkan-virtio
 in_root "$root" systemctl enable sddm
 in_root "$root" systemctl set-default graphical.target
 arch_finish "$root"

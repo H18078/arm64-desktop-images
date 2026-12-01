@@ -14,7 +14,7 @@ mkdir -p "$root"
 arch_base "$root" "$work"
 in_root "$root" pacman -S --noconfirm --needed \
     xfce4 mousepad network-manager-applet lightdm lightdm-gtk-greeter \
-    xorg-server xorg-xrandr xf86-input-libinput firefox noto-fonts mesa-utils
+    xorg-server xorg-xrandr xf86-input-libinput firefox noto-fonts mesa-utils vulkan-virtio
 in_root "$root" systemctl enable lightdm
 in_root "$root" systemctl set-default graphical.target
 # Arch's LightDM logs in automatically only users in an "autologin" group,

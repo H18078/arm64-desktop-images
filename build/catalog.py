@@ -25,6 +25,12 @@ def located(entry):
     return {**entry, "url": f"{base}/{entry['file']}"}
 
 
+# Images whose Mesa offers a GPU Vulkan device (Venus) that can't draw to a
+# window: Debian 13's Mesa is 25.0, and Venus needs 26.2 for that. A Vulkan
+# app picks that device and fails, where without it it would draw on the CPU,
+# so the catalog says to leave it out.
+NO_GPU_VULKAN = {"debian-kde", "debian-xfce"}
+
 images = []
 for id_ in ids:
     built = os.path.join(folder, f"{id_}.json")
@@ -45,6 +51,10 @@ for id_ in ids:
         image["vendorData"] = open(vendor_data).read()
     else:
         image.pop("vendorData", None)
+    if id_ in NO_GPU_VULKAN:
+        image["venus"] = False
+    else:
+        image.pop("venus", None)
     images.append(image)
 
 json.dump({"format": 1, "release": tag, "images": images}, sys.stdout, indent=2)
