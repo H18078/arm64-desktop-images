@@ -26,6 +26,12 @@ mmdebstrap --arch=arm64 --variant=important --mode=root \
 # network, and apt needs it.
 in_root "$root" systemctl set-default multi-user.target
 in_root "$root" systemctl enable NetworkManager
+# NetworkManager's own drop-in under /usr/lib leaves every wired device
+# unmanaged, expecting netplan to own it. This image carries no netplan
+# configuration and disables cloud-init's network stage, so nothing would
+# bring eth0 up: the machine would boot with only a loopback interface and
+# sshd, though running, would be unreachable. Let NM own wired devices.
+rm -f "$root/usr/lib/NetworkManager/conf.d/10-globally-managed-devices.conf"
 kernel=$(basename "$(ls -d "$root"/usr/lib/modules/* | head -1)")
 in_root "$root" apt-mark hold linux-image-virtual "linux-image-$kernel" "linux-modules-$kernel"
 echo 'LANG=C.UTF-8' > "$root/etc/default/locale"
