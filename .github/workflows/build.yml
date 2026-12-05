@@ -6,8 +6,8 @@ on:
       images:
         description: Images in the catalog, separated by spaces
         # omarchy still builds when named here, but stays out of the catalog
-        # until its bugs are fixed.
-        default: debian-kde debian-xfce ubuntu-gnome arch-kde arch-xfce
+        # until its bugs are fixed. The desktop recipes remain available.
+        default: debian-terminal ubuntu-terminal ubuntu-24.04-terminal
       rebuild:
         description: Rebuild only images whose recipe changed since the last release, or all of them
         type: choice

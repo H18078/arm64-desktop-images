@@ -28,8 +28,11 @@ def located(entry):
 # Images whose Mesa offers a GPU Vulkan device (Venus) that can't draw to a
 # window: Debian 13's Mesa is 25.0, and Venus needs 26.2 for that. A Vulkan
 # app picks that device and fails, where without it it would draw on the CPU,
-# so the catalog says to leave it out.
-NO_GPU_VULKAN = {"debian-kde", "debian-xfce"}
+# so the catalog says to leave it out. The terminal images have no desktop to
+# draw into, and no Mesa Vulkan driver: the app should use its simple display
+# path, so they are listed too.
+NO_GPU_VULKAN = {"debian-kde", "debian-xfce", "debian-terminal",
+                 "ubuntu-terminal", "ubuntu-24.04-terminal"}
 
 images = []
 for id_ in ids:
