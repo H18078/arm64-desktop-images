@@ -15,7 +15,7 @@ import sys
 from recipe import HERE, recipe
 
 tag, folder, previous_path, ids = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
-repository = os.environ.get("GITHUB_REPOSITORY", "oneamendez/arm64-desktop-images")
+repository = os.environ.get("GITHUB_REPOSITORY", "H18078/arm64-desktop-images")
 base = f"https://github.com/{repository}/releases/download/{tag}"
 previous = {image["id"]: image for image in json.load(open(previous_path)).get("images", [])}
 today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
