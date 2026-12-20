@@ -1,11 +1,11 @@
 #cloud-config
 # Straight into the owner's shell on the serial console.
 write_files:
-  - path: /etc/systemd/system/serial-getty@ttyAMA0.service.d/autologin.conf
+  - path: /etc/systemd/system/serial-getty@ttyAMA0.service.d/zz-autologin.conf
     content: |
       [Service]
       ExecStart=
-      ExecStart=-/sbin/agetty --autologin {{user}} --noclear %I $TERM
+      ExecStart=-/sbin/agetty --autologin {{user}} --noclear %I 115200 xterm-256color
 # The getty for this console is already running when cloud-init writes the
 # drop-in, so reload it and restart the getty for this first boot too.
 runcmd:
