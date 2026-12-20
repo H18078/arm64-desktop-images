@@ -6,3 +6,8 @@ write_files:
       [Service]
       ExecStart=
       ExecStart=-/sbin/agetty --autologin {{user}} --noclear %I $TERM
+# The getty for this console is already running when cloud-init writes the
+# drop-in, so reload it and restart the getty for this first boot too.
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, restart, serial-getty@ttyAMA0.service]
