@@ -1,0 +1,8 @@
+#cloud-config
+# Straight into the owner's shell on the serial console.
+write_files:
+  - path: /etc/systemd/system/serial-getty@ttyAMA0.service.d/autologin.conf
+    content: |
+      [Service]
+      ExecStart=
+      ExecStart=-/sbin/agetty --autologin {{user}} --noclear %I $TERM
